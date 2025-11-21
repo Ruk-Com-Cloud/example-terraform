@@ -14,8 +14,9 @@ output "jumphost_private_ip" {
 }
 
 output "jumphost_public_ip" {
-  description = "Public IP of the jumphost"
-  value       = openstack_networking_floatingip_v2.jumphost.address
+  description = "Public IP of the jumphost (floating IP disabled - showing private IP)"
+  value       = openstack_compute_instance_v2.jumphost.access_ip_v4
+  # value       = openstack_networking_floatingip_v2.jumphost.address  # Uncomment when floating IP is enabled
 }
 
 output "postgres_instance_ids" {

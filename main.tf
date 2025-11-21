@@ -38,20 +38,22 @@ module "compute" {
 # ========================================
 # Kubernetes Module
 # ========================================
+# Temporarily disabled - template not found in environment
+# To enable: uncomment this block and update k8s_template_name in terraform.tfvars
 
-module "kubernetes" {
-  source = "./modules/kubernetes"
-
-  project_name   = var.project_name
-  environment    = var.environment
-  cluster_name   = var.k8s_cluster_name
-  template_name  = var.k8s_template_name
-  master_count   = var.k8s_master_count
-  node_count     = var.k8s_node_count
-  master_flavor  = var.k8s_master_flavor
-  worker_flavor  = var.k8s_worker_flavor
-  keypair_name   = var.k8s_keypair_name != "" ? var.k8s_keypair_name : module.compute.keypair_name
-  create_timeout = 60
-
-  depends_on = [module.network]
-}
+# module "kubernetes" {
+#   source = "./modules/kubernetes"
+#
+#   project_name   = var.project_name
+#   environment    = var.environment
+#   cluster_name   = var.k8s_cluster_name
+#   template_name  = var.k8s_template_name
+#   master_count   = var.k8s_master_count
+#   node_count     = var.k8s_node_count
+#   master_flavor  = var.k8s_master_flavor
+#   worker_flavor  = var.k8s_worker_flavor
+#   keypair_name   = var.k8s_keypair_name != "" ? var.k8s_keypair_name : module.compute.keypair_name
+#   create_timeout = 60
+#
+#   depends_on = [module.network]
+# }

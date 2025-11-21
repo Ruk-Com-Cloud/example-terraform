@@ -65,46 +65,47 @@ output "postgres_connection_info" {
 # ========================================
 # Kubernetes Cluster Outputs
 # ========================================
+# Temporarily disabled - Kubernetes module commented out
 
-output "k8s_cluster_id" {
-  description = "Kubernetes cluster ID"
-  value       = module.kubernetes.cluster_id
-}
-
-output "k8s_cluster_name" {
-  description = "Kubernetes cluster name"
-  value       = module.kubernetes.cluster_name
-}
-
-output "k8s_master_count" {
-  description = "Number of Kubernetes master nodes"
-  value       = module.kubernetes.master_count
-}
-
-output "k8s_node_count" {
-  description = "Number of Kubernetes worker nodes"
-  value       = module.kubernetes.node_count
-}
-
-output "k8s_api_address" {
-  description = "Kubernetes API endpoint address"
-  value       = module.kubernetes.api_address
-}
-
-output "k8s_master_addresses" {
-  description = "Kubernetes master node addresses"
-  value       = module.kubernetes.master_addresses
-}
-
-output "k8s_node_addresses" {
-  description = "Kubernetes worker node addresses"
-  value       = module.kubernetes.node_addresses
-}
-
-output "k8s_kubeconfig_command" {
-  description = "Command to download kubeconfig for the cluster"
-  value       = module.kubernetes.kubeconfig_command
-}
+# output "k8s_cluster_id" {
+#   description = "Kubernetes cluster ID"
+#   value       = module.kubernetes.cluster_id
+# }
+#
+# output "k8s_cluster_name" {
+#   description = "Kubernetes cluster name"
+#   value       = module.kubernetes.cluster_name
+# }
+#
+# output "k8s_master_count" {
+#   description = "Number of Kubernetes master nodes"
+#   value       = module.kubernetes.master_count
+# }
+#
+# output "k8s_node_count" {
+#   description = "Number of Kubernetes worker nodes"
+#   value       = module.kubernetes.node_count
+# }
+#
+# output "k8s_api_address" {
+#   description = "Kubernetes API endpoint address"
+#   value       = module.kubernetes.api_address
+# }
+#
+# output "k8s_master_addresses" {
+#   description = "Kubernetes master node addresses"
+#   value       = module.kubernetes.master_addresses
+# }
+#
+# output "k8s_node_addresses" {
+#   description = "Kubernetes worker node addresses"
+#   value       = module.kubernetes.node_addresses
+# }
+#
+# output "k8s_kubeconfig_command" {
+#   description = "Command to download kubeconfig for the cluster"
+#   value       = module.kubernetes.kubeconfig_command
+# }
 
 # ========================================
 # Summary Output
@@ -127,22 +128,15 @@ output "deployment_summary" {
       IPs:        ${join(", ", module.compute.postgres_private_ips)}
       Network:    ${var.private_subnet_cidr} (private)
 
-    Kubernetes Cluster:
-      Name:       ${module.kubernetes.cluster_name}
-      Masters:    ${module.kubernetes.master_count} nodes
-      Workers:    ${module.kubernetes.node_count} nodes
-      API:        ${module.kubernetes.api_address}
+    Note: Kubernetes cluster module is currently disabled.
+          To enable, update k8s_template_name in terraform.tfvars
+          and uncomment the kubernetes module in main.tf
 
     Next Steps:
       1. SSH to jumphost:
          ssh ubuntu@${module.compute.jumphost_public_ip}
 
-      2. Get Kubernetes config:
-         ${module.kubernetes.kubeconfig_command}
-         export KUBECONFIG=./config
-         kubectl get nodes
-
-      3. Access PostgreSQL nodes via jumphost:
+      2. Access PostgreSQL nodes via jumphost:
          ssh -J ubuntu@${module.compute.jumphost_public_ip} ubuntu@<postgres-ip>
     ========================================
   EOT
