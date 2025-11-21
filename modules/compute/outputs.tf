@@ -3,6 +3,17 @@ output "keypair_name" {
   value       = openstack_compute_keypair_v2.main.name
 }
 
+output "internal_public_key" {
+  description = "Internal SSH public key for inter-compute communication"
+  value       = tls_private_key.internal.public_key_openssh
+}
+
+output "internal_private_key" {
+  description = "Internal SSH private key (deployed to jumphost)"
+  value       = tls_private_key.internal.private_key_openssh
+  sensitive   = true
+}
+
 output "jumphost_id" {
   description = "ID of the jumphost instance"
   value       = openstack_compute_instance_v2.jumphost.id

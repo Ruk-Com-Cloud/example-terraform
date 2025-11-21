@@ -1,0 +1,22 @@
+#cloud-config
+# Cloud-init configuration for compute instances (PostgreSQL VMs)
+# Adds internal SSH public key for jumphost access
+
+# Add internal public key to authorized_keys
+ssh_authorized_keys:
+  - ${internal_public_key}
+
+# Update packages
+package_update: true
+package_upgrade: false
+packages:
+  - vim
+  - htop
+  - net-tools
+  - curl
+  - wget
+  - tmux
+  - jq
+  - git
+
+final_message: "Compute instance initialization complete. Internal SSH key authorized."

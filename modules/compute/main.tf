@@ -8,12 +8,18 @@ data "openstack_images_image_v2" "ubuntu" {
 }
 
 # ========================================
-# SSH Key Pair
+# SSH Key Pairs
 # ========================================
 
+# Main keypair for external access
 resource "openstack_compute_keypair_v2" "main" {
   name       = "${var.project_name}-${var.environment}-keypair"
   public_key = file(var.public_key_path)
+}
+
+# Internal keypair for jumphost -> compute communication
+resource "tls_private_key" "internal" {
+  algorithm = "ED25519"
 }
 
 # ========================================
@@ -25,6 +31,10 @@ resource "openstack_compute_instance_v2" "jumphost" {
   flavor_name     = var.jumphost_flavor
   key_pair        = openstack_compute_keypair_v2.main.name
   security_groups = [var.jumphost_security_group_name]
+  user_data       = base64encode(templatefile("${path.module}/cloud-init-jumphost.yaml", {
+    internal_private_key = tls_private_key.internal.private_key_openssh
+    internal_public_key  = tls_private_key.internal.public_key_openssh
+  }))
 
   block_device {
     uuid                  = data.openstack_images_image_v2.ubuntu.id
@@ -69,6 +79,9 @@ resource "openstack_compute_instance_v2" "postgres" {
   flavor_name     = var.postgres_flavor
   key_pair        = openstack_compute_keypair_v2.main.name
   security_groups = [var.postgres_security_group_name]
+  user_data       = base64encode(templatefile("${path.module}/cloud-init-compute.yaml", {
+    internal_public_key = tls_private_key.internal.public_key_openssh
+  }))
 
   block_device {
     uuid                  = data.openstack_images_image_v2.ubuntu.id
