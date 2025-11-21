@@ -36,6 +36,12 @@ output "jumphost_ssh_command" {
   value       = "ssh ubuntu@${module.compute.jumphost_public_ip}"
 }
 
+output "jumphost_password" {
+  description = "Password for ubuntu user on jumphost"
+  value       = module.compute.jumphost_password
+  sensitive   = true
+}
+
 # ========================================
 # PostgreSQL Cluster Outputs
 # ========================================
@@ -60,6 +66,15 @@ output "postgres_connection_info" {
       ssh_via  = "jumphost at ${module.compute.jumphost_public_ip}"
     }
   }
+}
+
+output "postgres_passwords" {
+  description = "Passwords for ubuntu user on PostgreSQL VMs (indexed by instance)"
+  value = {
+    for idx, name in module.compute.postgres_instance_names :
+    name => module.compute.postgres_passwords[idx]
+  }
+  sensitive = true
 }
 
 # ========================================

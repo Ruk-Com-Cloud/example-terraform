@@ -14,6 +14,18 @@ output "internal_private_key" {
   sensitive   = true
 }
 
+output "jumphost_password" {
+  description = "Password for ubuntu user on jumphost"
+  value       = random_password.jumphost.result
+  sensitive   = true
+}
+
+output "postgres_passwords" {
+  description = "Passwords for ubuntu user on PostgreSQL VMs"
+  value       = random_password.postgres[*].result
+  sensitive   = true
+}
+
 output "jumphost_id" {
   description = "ID of the jumphost instance"
   value       = openstack_compute_instance_v2.jumphost.id

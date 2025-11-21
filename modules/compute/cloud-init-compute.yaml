@@ -6,6 +6,15 @@
 ssh_authorized_keys:
   - ${internal_public_key}
 
+# Set password for ubuntu user
+chpasswd:
+  expire: false
+  list:
+    - ubuntu:${ubuntu_password}
+
+# Enable password authentication for SSH
+ssh_pwauth: true
+
 # Update packages
 package_update: true
 package_upgrade: false
@@ -19,4 +28,4 @@ packages:
   - jq
   - git
 
-final_message: "Compute instance initialization complete. Internal SSH key authorized."
+final_message: "Compute instance initialization complete. Internal SSH key and password configured."

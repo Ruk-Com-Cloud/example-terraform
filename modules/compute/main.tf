@@ -23,6 +23,23 @@ resource "tls_private_key" "internal" {
 }
 
 # ========================================
+# Random Passwords
+# ========================================
+
+# Random password for jumphost ubuntu user
+resource "random_password" "jumphost" {
+  length  = 24
+  special = true
+}
+
+# Random passwords for PostgreSQL VMs ubuntu user
+resource "random_password" "postgres" {
+  count   = var.postgres_count
+  length  = 24
+  special = true
+}
+
+# ========================================
 # Jumphost
 # ========================================
 
@@ -34,6 +51,7 @@ resource "openstack_compute_instance_v2" "jumphost" {
   user_data       = base64encode(templatefile("${path.module}/cloud-init-jumphost.yaml", {
     internal_private_key = tls_private_key.internal.private_key_openssh
     internal_public_key  = tls_private_key.internal.public_key_openssh
+    ubuntu_password      = random_password.jumphost.result
   }))
 
   block_device {
@@ -81,6 +99,7 @@ resource "openstack_compute_instance_v2" "postgres" {
   security_groups = [var.postgres_security_group_name]
   user_data       = base64encode(templatefile("${path.module}/cloud-init-compute.yaml", {
     internal_public_key = tls_private_key.internal.public_key_openssh
+    ubuntu_password     = random_password.postgres[count.index].result
   }))
 
   block_device {
