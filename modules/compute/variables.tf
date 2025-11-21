@@ -48,7 +48,7 @@ variable "postgres_security_group_name" {
   type        = string
 }
 
-variable "external_network_name" {
-  description = "Name of the external network for floating IPs"
+variable "floating_ip_pool" {
+  description = "Name of the floating IP pool (network name for floating IPs)"
   type        = string
 }

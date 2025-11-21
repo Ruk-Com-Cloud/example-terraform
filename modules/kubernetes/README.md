@@ -54,7 +54,6 @@ module "kubernetes" {
 |------|-------------|
 | cluster_id | Kubernetes cluster ID |
 | cluster_name | Kubernetes cluster name |
-| cluster_uuid | Kubernetes cluster UUID |
 | api_address | Kubernetes API endpoint address |
 | master_addresses | Kubernetes master node addresses |
 | node_addresses | Kubernetes worker node addresses |

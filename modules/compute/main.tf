@@ -39,7 +39,7 @@ resource "openstack_compute_instance_v2" "jumphost" {
 }
 
 resource "openstack_networking_floatingip_v2" "jumphost" {
-  pool = var.external_network_name
+  pool = var.floating_ip_pool
 }
 
 resource "openstack_compute_floatingip_associate_v2" "jumphost" {

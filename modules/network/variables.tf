@@ -9,8 +9,9 @@ variable "environment" {
 }
 
 variable "external_network_name" {
-  description = "Name of the external network for floating IPs"
+  description = "Name of the external network for floating IPs (leave empty to auto-detect)"
   type        = string
+  default     = ""
 }
 
 variable "private_subnet_cidr" {

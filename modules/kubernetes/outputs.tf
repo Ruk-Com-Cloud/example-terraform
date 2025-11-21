@@ -8,11 +8,6 @@ output "cluster_name" {
   value       = openstack_containerinfra_cluster_v1.cluster.name
 }
 
-output "cluster_uuid" {
-  description = "Kubernetes cluster UUID"
-  value       = openstack_containerinfra_cluster_v1.cluster.uuid
-}
-
 output "api_address" {
   description = "Kubernetes API endpoint address"
   value       = openstack_containerinfra_cluster_v1.cluster.api_address

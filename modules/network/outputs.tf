@@ -18,11 +18,6 @@ output "router_id" {
   value       = openstack_networking_router_v2.main.id
 }
 
-output "external_network_id" {
-  description = "ID of the external network"
-  value       = data.openstack_networking_network_v2.external.id
-}
-
 output "jumphost_security_group_name" {
   description = "Name of the jumphost security group"
   value       = openstack_compute_secgroup_v2.jumphost.name

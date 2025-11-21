@@ -4,16 +4,28 @@ variable "auth_url" {
   type        = string
 }
 
-variable "application_credential_id" {
-  description = "OpenStack application credential ID"
+variable "user_name" {
+  description = "IaaS user name for OpenStack authentication"
   type        = string
   sensitive   = true
 }
 
-variable "application_credential_secret" {
-  description = "OpenStack application credential secret"
+variable "password" {
+  description = "IaaS user password for OpenStack authentication"
   type        = string
   sensitive   = true
+}
+
+variable "domain_name" {
+  description = "Your VHI domain name"
+  type        = string
+  default     = "ruk-com"
+}
+
+variable "tenant_name" {
+  description = "Your VHI project name"
+  type = string
+  default = "terraform-demo"
 }
 
 variable "region" {
@@ -44,9 +56,9 @@ variable "public_key_path" {
 
 # Network Configuration
 variable "external_network_name" {
-  description = "Name of the external network for floating IPs"
+  description = "Name of the external network for floating IPs (leave empty to auto-detect)"
   type        = string
-  default     = "public"
+  default     = ""
 }
 
 variable "private_subnet_cidr" {

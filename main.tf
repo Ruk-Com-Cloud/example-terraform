@@ -30,7 +30,7 @@ module "compute" {
   private_network_id            = module.network.private_network_id
   jumphost_security_group_name  = module.network.jumphost_security_group_name
   postgres_security_group_name  = module.network.postgres_security_group_name
-  external_network_name         = var.external_network_name
+  floating_ip_pool              = var.external_network_name
 
   depends_on = [module.network]
 }
