@@ -46,17 +46,18 @@ resource "openstack_compute_instance_v2" "jumphost" {
   }
 }
 
-# Floating IP temporarily disabled - pool name needs to be configured
-# To enable: uncomment these resources and set correct floating_ip_pool in terraform.tfvars
+# ========================================
+# Floating IP for Jumphost
+# ========================================
 
-# resource "openstack_networking_floatingip_v2" "jumphost" {
-#   pool = var.floating_ip_pool
-# }
-#
-# resource "openstack_compute_floatingip_associate_v2" "jumphost" {
-#   floating_ip = openstack_networking_floatingip_v2.jumphost.address
-#   instance_id = openstack_compute_instance_v2.jumphost.id
-# }
+resource "openstack_networking_floatingip_v2" "jumphost" {
+  pool = var.floating_ip_pool
+}
+
+resource "openstack_compute_floatingip_associate_v2" "jumphost" {
+  floating_ip = openstack_networking_floatingip_v2.jumphost.address
+  instance_id = openstack_compute_instance_v2.jumphost.id
+}
 
 # ========================================
 # PostgreSQL Cluster VMs

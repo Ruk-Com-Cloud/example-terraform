@@ -1,4 +1,13 @@
 # ========================================
+# Data Sources
+# ========================================
+
+data "openstack_networking_network_v2" "external" {
+  name     = var.external_network_name
+  external = true
+}
+
+# ========================================
 # Private Network
 # ========================================
 
@@ -25,9 +34,9 @@ resource "openstack_networking_subnet_v2" "private" {
 # ========================================
 
 resource "openstack_networking_router_v2" "main" {
-  name           = "${var.project_name}-${var.environment}-router"
-  admin_state_up = true
-  # external_network_id can be configured later via Virtuozzo portal if needed
+  name                = "${var.project_name}-${var.environment}-router"
+  admin_state_up      = true
+  external_network_id = data.openstack_networking_network_v2.external.id
 }
 
 resource "openstack_networking_router_interface_v2" "private" {
