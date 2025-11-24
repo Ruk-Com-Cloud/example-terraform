@@ -77,7 +77,11 @@ Automated pipeline with three stages:
      - `TF_VAR_domain_name`
      - `TF_VAR_tenant_name`
      - `TF_VAR_region`
-   - See [Configure Terraform Variables](#3-configure-terraform-variables) below
+   - Add SSH public key:
+     - `TF_VAR_public_key` (content of `~/.ssh/id_rsa.pub`)
+   - Add GitLab token:
+     - `GITLAB_ACCESS_TOKEN` (Personal Access Token with `api` scope)
+   - See [Configure Terraform Variables](#3-configure-terraform-variables) and `GITLAB_SETUP.md` for details
 
 3. **Enable Terraform State in GitLab**
    - GitLab automatically manages Terraform state

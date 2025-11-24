@@ -74,6 +74,36 @@ If imported from GitHub, code is already there.
 | `TF_VAR_tenant_name` | `terraform-demo` (or your tenant) | Variable | ✓ | ✗ |
 | `TF_VAR_region` | `RegionOne` (or your region) | Variable | ✓ | ✗ |
 
+### Required SSH Key Variable
+
+| Key | Value | Type | Protected | Masked |
+|-----|-------|------|-----------|--------|
+| `TF_VAR_public_key` | Your SSH public key content | Variable | ✓ | ✗ |
+
+**To get your SSH public key:**
+
+```bash
+cat ~/.ssh/id_rsa.pub
+```
+
+Copy the entire output and paste as the variable value.
+
+### Required GitLab Token Variable
+
+| Key | Value | Type | Protected | Masked |
+|-----|-------|------|-----------|--------|
+| `GITLAB_ACCESS_TOKEN` | Your GitLab Personal Access Token | Variable | ✓ | ✓ |
+
+**To create a Personal Access Token:**
+
+1. Click your avatar > **Edit profile**
+2. Go to **Access Tokens** in left menu
+3. Click **Add new token**
+4. Name: `terraform-ci`
+5. Scopes: Check `api` and `read_api`
+6. Click **Create personal access token**
+7. Copy the token and add as variable
+
 ### Optional Project Variables
 
 Add other variables from your `terraform.tfvars`:
