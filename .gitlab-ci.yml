@@ -48,6 +48,13 @@ before_script:
   - cd ${TF_ROOT}
   - echo "Changed to directory:" && pwd
 
+  # Create SSH public key file from CI/CD variable
+  - echo "Setting up SSH public key..."
+  - mkdir -p ~/.ssh
+  - echo "${TF_VAR_public_key}" > ~/.ssh/id_rsa.pub
+  - chmod 600 ~/.ssh/id_rsa.pub
+  - echo "SSH public key configured"
+
   # Show Terraform version
   - echo "Terraform Version:"
   - terraform --version
