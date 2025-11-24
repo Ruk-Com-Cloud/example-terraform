@@ -55,6 +55,37 @@ before_script:
   - chmod 600 ~/.ssh/id_rsa.pub
   - echo "SSH public key configured"
 
+  # Setup terraform.tfvars
+  - |
+    if [ -f "${TF_VARS_FILE}" ]; then
+      # Option 1: Copy from GitLab file variable
+      echo "Copying terraform.tfvars from GitLab file variable..."
+      cp "${TF_VARS_FILE}" terraform.tfvars
+      echo "terraform.tfvars configured from file variable"
+    elif [ -n "${CREATE_TFVARS}" ]; then
+      # Option 2: Generate from environment variables
+      echo "Generating terraform.tfvars from environment variables..."
+      cat > terraform.tfvars <<EOF
+    auth_url     = "${TF_VAR_auth_url}"
+    user_name    = "${TF_VAR_user_name}"
+    password     = "${TF_VAR_password}"
+    domain_name  = "${TF_VAR_domain_name}"
+    tenant_name  = "${TF_VAR_tenant_name}"
+    region       = "${TF_VAR_region}"
+
+    project_name    = "${TF_VAR_project_name:-demo}"
+    environment     = "${TF_VAR_environment:-dev}"
+    image_name      = "${TF_VAR_image_name:-Ubuntu 24.04}"
+    jumphost_flavor = "${TF_VAR_jumphost_flavor:-small}"
+    postgres_flavor = "${TF_VAR_postgres_flavor:-medium}"
+    postgres_count  = ${TF_VAR_postgres_count:-3}
+    EOF
+      echo "terraform.tfvars generated"
+    else
+      # Option 3: Use TF_VAR_* environment variables directly (no .tfvars file)
+      echo "Using TF_VAR_* environment variables (no terraform.tfvars)"
+    fi
+
   # Show Terraform version
   - echo "Terraform Version:"
   - terraform --version
