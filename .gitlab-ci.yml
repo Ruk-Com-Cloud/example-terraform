@@ -62,10 +62,6 @@ before_script:
       echo "Copying terraform.tfvars from GitLab file variable..."
       cp "${TF_VARS_FILE}" terraform.tfvars
       echo "terraform.tfvars configured from file variable"
-    elif [ -n "${CREATE_TFVARS}" ]; then
-      # Option 2: Generate from environment variables
-      echo "Generating terraform.tfvars from environment variables..."
-      echo "terraform.tfvars generated"
     else
       # Option 3: Use TF_VAR_* environment variables directly (no .tfvars file)
       echo "Using TF_VAR_* environment variables (no terraform.tfvars)"
@@ -80,7 +76,7 @@ before_script:
   - echo "Backend Configuration:"
   - echo "Address:" ${TF_ADDRESS}
   - echo "Lock Address:" ${TF_ADDRESS}/lock
-  - echo "Username:" warut.chm
+  - echo "Username:" ${GITLAB_USER_LOGIN}
   - echo "Token configured:" $(if [ -n "${GITLAB_ACCESS_TOKEN}" ]; then echo "Yes (length:${#GITLAB_ACCESS_TOKEN})"; else echo "No"; fi)
   - echo "========================================="
 
@@ -92,7 +88,7 @@ before_script:
       -backend-config="address=${TF_ADDRESS}" \
       -backend-config="lock_address=${TF_ADDRESS}/lock" \
       -backend-config="unlock_address=${TF_ADDRESS}/lock" \
-      -backend-config="username=warut.chm" \
+      -backend-config="username=${GITLAB_USER_LOGIN}" \
       -backend-config="password=${GITLAB_ACCESS_TOKEN}" \
       -backend-config="lock_method=POST" \
       -backend-config="unlock_method=DELETE" \
