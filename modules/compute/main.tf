@@ -48,7 +48,7 @@ resource "openstack_compute_instance_v2" "jumphost" {
   flavor_name     = var.jumphost_flavor
   key_pair        = openstack_compute_keypair_v2.main.name
   security_groups = [var.jumphost_security_group_name]
-  user_data       = base64encode(templatefile("${path.module}/cloud-init-jumphost.yaml", {
+  user_data = base64encode(templatefile("${path.module}/cloud-init-jumphost.yaml", {
     internal_private_key = tls_private_key.internal.private_key_openssh
     internal_public_key  = tls_private_key.internal.public_key_openssh
     ubuntu_password      = random_password.jumphost.result
@@ -97,7 +97,7 @@ resource "openstack_compute_instance_v2" "postgres" {
   flavor_name     = var.postgres_flavor
   key_pair        = openstack_compute_keypair_v2.main.name
   security_groups = [var.postgres_security_group_name]
-  user_data       = base64encode(templatefile("${path.module}/cloud-init-compute.yaml", {
+  user_data = base64encode(templatefile("${path.module}/cloud-init-compute.yaml", {
     internal_public_key = tls_private_key.internal.public_key_openssh
     ubuntu_password     = random_password.postgres[count.index].result
   }))

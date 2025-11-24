@@ -20,17 +20,17 @@ module "network" {
 module "compute" {
   source = "./modules/compute"
 
-  project_name                  = var.project_name
-  environment                   = var.environment
-  public_key_path               = var.public_key_path
-  image_name                    = var.image_name
-  jumphost_flavor               = var.jumphost_flavor
-  postgres_flavor               = var.postgres_flavor
-  postgres_count                = var.postgres_count
-  private_network_id            = module.network.private_network_id
-  jumphost_security_group_name  = module.network.jumphost_security_group_name
-  postgres_security_group_name  = module.network.postgres_security_group_name
-  floating_ip_pool              = var.external_network_name
+  project_name                 = var.project_name
+  environment                  = var.environment
+  public_key_path              = var.public_key_path
+  image_name                   = var.image_name
+  jumphost_flavor              = var.jumphost_flavor
+  postgres_flavor              = var.postgres_flavor
+  postgres_count               = var.postgres_count
+  private_network_id           = module.network.private_network_id
+  jumphost_security_group_name = module.network.jumphost_security_group_name
+  postgres_security_group_name = module.network.postgres_security_group_name
+  floating_ip_pool             = var.external_network_name
 
   depends_on = [module.network]
 }

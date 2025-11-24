@@ -128,7 +128,7 @@ output "postgres_passwords" {
 
 output "deployment_summary" {
   description = "Summary of deployed infrastructure"
-  value = <<-EOT
+  value       = <<-EOT
     ========================================
     Deployment Summary
     ========================================

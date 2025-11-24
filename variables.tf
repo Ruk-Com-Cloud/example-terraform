@@ -24,8 +24,8 @@ variable "domain_name" {
 
 variable "tenant_name" {
   description = "Your VHI project name"
-  type = string
-  default = "terraform-demo"
+  type        = string
+  default     = "terraform-demo"
 }
 
 variable "region" {
