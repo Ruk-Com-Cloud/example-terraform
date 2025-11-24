@@ -6,3 +6,6 @@ provider "openstack" {
   tenant_name      = var.tenant_name
   region           = var.region
 }
+provider "aws" {
+  region = "vthai01"
+}

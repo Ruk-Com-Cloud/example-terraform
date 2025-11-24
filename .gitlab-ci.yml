@@ -1,0 +1,119 @@
+# ========================================
+# GitLab CI/CD Pipeline for Terraform
+# ========================================
+# This pipeline automates Terraform deployment with GitLab-managed state
+
+image:
+  name: hashicorp/terraform:1.5
+  entrypoint:
+    - '/usr/bin/env'
+    - 'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+
+variables:
+  # State management
+  TF_STATE_NAME: "default"
+  TF_ADDRESS: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_STATE_NAME}"
+  TF_ROOT: ${CI_PROJECT_DIR}
+
+  # Terraform configuration
+  TF_IN_AUTOMATION: "true"
+
+# Cache Terraform plugins between jobs
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - ${TF_ROOT}/.terraform
+
+stages:
+  - validate
+  - plan
+  - apply
+
+# Initialize Terraform before each job
+before_script:
+  - cd ${TF_ROOT}
+  - terraform --version
+  - |
+    terraform init \
+      -backend-config="address=${TF_ADDRESS}" \
+      -backend-config="lock_address=${TF_ADDRESS}/lock" \
+      -backend-config="unlock_address=${TF_ADDRESS}/lock" \
+      -backend-config="username=gitlab-ci-token" \
+      -backend-config="password=${CI_JOB_TOKEN}" \
+      -backend-config="lock_method=POST" \
+      -backend-config="unlock_method=DELETE" \
+      -backend-config="retry_wait_min=5"
+
+# ========================================
+# Validate Stage
+# ========================================
+
+fmt:
+  stage: validate
+  script:
+    - terraform fmt -check -recursive
+  allow_failure: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+validate:
+  stage: validate
+  script:
+    - terraform validate
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+# ========================================
+# Plan Stage
+# ========================================
+
+plan:
+  stage: plan
+  script:
+    - terraform plan -out=plan.tfplan
+    - terraform show -no-color plan.tfplan > plan.txt
+  artifacts:
+    name: plan
+    paths:
+      - ${TF_ROOT}/plan.tfplan
+      - ${TF_ROOT}/plan.txt
+    reports:
+      terraform: ${TF_ROOT}/plan.txt
+    expire_in: 1 week
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+# ========================================
+# Apply Stage
+# ========================================
+
+apply:
+  stage: apply
+  script:
+    - terraform apply -auto-approve plan.tfplan
+  dependencies:
+    - plan
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
+      when: manual  # Requires manual approval in GitLab UI
+  environment:
+    name: production
+    action: start
+
+# ========================================
+# Cleanup/Destroy (Manual Only)
+# ========================================
+
+destroy:
+  stage: apply
+  script:
+    - terraform destroy -auto-approve
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual  # Only run when manually triggered
+  environment:
+    name: production
+    action: stop

@@ -28,6 +28,67 @@ Private Network (172.16.10.0/24)
         +-- 3 Worker Nodes
 ```
 
+## Remote State & CI/CD
+
+This project uses **GitLab CI/CD** with **GitLab-managed Terraform state** for automation and remote state storage.
+
+### GitLab Managed State Backend
+
+State files are stored in GitLab's infrastructure using HTTP backend:
+
+- Secure state storage with encryption at rest and in transit
+- Automatic state locking via HTTP POST/DELETE
+- State versioning and history
+- Built-in integration with GitLab CI/CD
+- No external dependencies or S3 compatibility issues
+- Free unlimited state storage
+
+### GitLab CI/CD Pipeline
+
+Automated pipeline with three stages:
+
+1. **Validate Stage** (on MR and main branch)
+   - `terraform fmt -check`: Check formatting
+   - `terraform validate`: Validate configuration
+
+2. **Plan Stage** (on MR and main branch)
+   - `terraform plan`: Generate execution plan
+   - Saves plan artifact for apply stage
+   - Plan output visible in pipeline logs
+
+3. **Apply Stage** (on main branch only)
+   - `terraform apply`: Execute changes
+   - **Requires manual approval** in GitLab UI
+   - Uses saved plan from plan stage
+
+### Setup Instructions
+
+1. **Push Repository to GitLab**
+   - Create new project on GitLab
+   - Add GitLab as remote: `git remote add gitlab <gitlab-url>`
+   - Push code: `git push gitlab main`
+
+2. **Configure CI/CD Variables**
+   - In GitLab project, go to Settings > CI/CD > Variables
+   - Add OpenStack credentials (mark as Protected and Masked):
+     - `TF_VAR_auth_url`
+     - `TF_VAR_user_name`
+     - `TF_VAR_password`
+     - `TF_VAR_domain_name`
+     - `TF_VAR_tenant_name`
+     - `TF_VAR_region`
+   - See [Configure Terraform Variables](#3-configure-terraform-variables) below
+
+3. **Enable Terraform State in GitLab**
+   - GitLab automatically manages Terraform state
+   - No additional configuration required
+   - State visible at: Infrastructure > Terraform states
+
+4. **Local Development Setup**
+   - Get your GitLab project ID (visible in project overview)
+   - Create GitLab Personal Access Token (Scopes: api, read_api)
+   - Initialize with backend config (see CLAUDE.md)
+
 ## Prerequisites
 
 1. **Virtuozzo Cloud Management Platform Access**
@@ -38,11 +99,18 @@ Private Network (172.16.10.0/24)
    - Terraform >= 1.0.0
    - OpenStack CLI (optional, for verification)
    - SSH key pair
+   - Git
 
-3. **Knowledge Required**
+3. **GitLab Account** (for CI/CD and remote state)
+   - Free tier includes unlimited state storage
+   - 400 CI/CD minutes per month
+   - See [Remote State & CI/CD](#remote-state--cicd) above
+
+4. **Knowledge Required**
    - Basic Terraform understanding
    - SSH and networking concepts
    - Kubernetes basics (for cluster usage)
+   - Git and GitLab CI/CD basics
 
 ## Quick Start
 
@@ -200,6 +268,7 @@ Host postgres-3
 ```
 
 Then simply use:
+
 ```bash
 ssh virtuozzo-jumphost
 ssh postgres-1
@@ -228,11 +297,13 @@ ssh postgres-1
 ### Security Groups
 
 **Jumphost Security Group**:
+
 - Inbound: SSH (22/tcp) from allowed CIDR
 - Inbound: ICMP (ping)
 - Outbound: All traffic
 
 **PostgreSQL Security Group**:
+
 - Inbound: SSH (22/tcp) from private network
 - Inbound: PostgreSQL (5432/tcp) from same security group
 - Inbound: ICMP (ping)
@@ -407,6 +478,7 @@ terraform destroy
 ```
 
 **Warning**: This will permanently delete:
+
 - All VMs (jumphost, PostgreSQL nodes)
 - Kubernetes cluster
 - Networks and routers
@@ -533,6 +605,7 @@ This demo project is provided as-is for educational and demonstration purposes.
 ## Support
 
 For issues related to:
+
 - **Virtuozzo Platform**: Contact Virtuozzo support
 - **This Terraform Code**: Open an issue in the repository
 - **OpenStack Provider**: Check [provider documentation](https://registry.terraform.io/providers/terraform-provider-openstack/openstack/latest/docs)

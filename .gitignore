@@ -12,6 +12,10 @@ crash.*.log
 # Exclude all .tfvars files, which might contain sensitive data
 *.tfvars
 *.tfvars.json
+backend.tfvars
+
+# GitLab local initialization script (contains credentials)
+terraform-init-local.sh
 
 # Ignore override files
 override.tf
