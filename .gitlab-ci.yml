@@ -31,18 +31,51 @@ stages:
 
 # Initialize Terraform before each job
 before_script:
+  # Debug: Show environment info
+  - echo "========================================="
+  - echo "Pipeline Debug Information"
+  - echo "========================================="
+  - echo "Working directory:" && pwd
+  - echo "CI Project ID:" ${CI_PROJECT_ID}
+  - echo "CI API V4 URL:" ${CI_API_V4_URL}
+  - echo "Pipeline Source:" ${CI_PIPELINE_SOURCE}
+  - echo "Commit Branch:" ${CI_COMMIT_BRANCH}
+  - echo "Default Branch:" ${CI_DEFAULT_BRANCH}
+  - echo "TF State Address:" ${TF_ADDRESS}
+  - echo "========================================="
+
+  # Change to Terraform root directory
   - cd ${TF_ROOT}
+  - echo "Changed to directory:" && pwd
+
+  # Show Terraform version
+  - echo "Terraform Version:"
   - terraform --version
+
+  # Debug: Show backend configuration (without sensitive data)
+  - echo "========================================="
+  - echo "Backend Configuration:"
+  - echo "Address:" ${TF_ADDRESS}
+  - echo "Lock Address:" ${TF_ADDRESS}/lock
+  - echo "Username:" warut.chm
+  - echo "Token configured:" $(if [ -n "${GITLAB_ACCESS_TOKEN}" ]; then echo "Yes (length:${#GITLAB_ACCESS_TOKEN})"; else echo "No"; fi)
+  - echo "========================================="
+
+  # Initialize Terraform with backend configuration
   - |
+    echo "Running terraform init..."
     terraform init \
       -backend-config="address=${TF_ADDRESS}" \
       -backend-config="lock_address=${TF_ADDRESS}/lock" \
       -backend-config="unlock_address=${TF_ADDRESS}/lock" \
-      -backend-config="username=gitlab-ci-token" \
-      -backend-config="password=${CI_JOB_TOKEN}" \
+      -backend-config="username=warut.chm" \
+      -backend-config="password=${GITLAB_ACCESS_TOKEN}" \
       -backend-config="lock_method=POST" \
       -backend-config="unlock_method=DELETE" \
       -backend-config="retry_wait_min=5"
+
+  - echo "Terraform initialization completed"
+  - echo "========================================="
 
 # ========================================
 # Validate Stage
