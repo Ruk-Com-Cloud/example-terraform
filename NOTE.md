@@ -35,16 +35,15 @@ openstack image list --long -f json | jq -r '.[] | select(.Name | test("coreos|a
 ## Create Kubernetes Cluster Template
 
 ```bash
-openstack coe cluster template create kubernetes-v1.31.2 \
-    --coe kubernetes \
+openstack coe cluster template create kubernetes-v1.31.2 --master-lb-enabled\     
     --image fedora-coreos-x64-k8saas \
     --external-network internet121 \
     --master-flavor medium \
     --flavor medium \
-    --master-lb-enabled \
-    --volume-driver cinder \
     --network-driver calico \
-    --docker-volume-size 40 \
-    --labels \
-      kube_tag=v1.31.2
+    --volume-driver cinder \
+    --docker-volume-size 20 \
+    --docker-storage-driver overlay2 \
+    --coe kubernetes \
+    --labels  kube_tag=v1.31.2,calico_ipv4pool=192.168.0.0/16,master_lb_floating_ip_enabled=true,cinder_csi_enabled=true,boot_volume_type=cinder,boot_volume_size=20,containers_volume_storage_policy=default
 ```
