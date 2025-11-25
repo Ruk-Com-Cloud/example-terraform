@@ -32,6 +32,7 @@ terraform.rc
 
 # Kubernetes config files
 config
+kubeconfig
 *.kubeconfig
 
 # SSH keys

@@ -80,47 +80,46 @@ output "postgres_passwords" {
 # ========================================
 # Kubernetes Cluster Outputs
 # ========================================
-# Temporarily disabled - Kubernetes module commented out
 
-# output "k8s_cluster_id" {
-#   description = "Kubernetes cluster ID"
-#   value       = module.kubernetes.cluster_id
-# }
-#
-# output "k8s_cluster_name" {
-#   description = "Kubernetes cluster name"
-#   value       = module.kubernetes.cluster_name
-# }
-#
-# output "k8s_master_count" {
-#   description = "Number of Kubernetes master nodes"
-#   value       = module.kubernetes.master_count
-# }
-#
-# output "k8s_node_count" {
-#   description = "Number of Kubernetes worker nodes"
-#   value       = module.kubernetes.node_count
-# }
-#
-# output "k8s_api_address" {
-#   description = "Kubernetes API endpoint address"
-#   value       = module.kubernetes.api_address
-# }
-#
-# output "k8s_master_addresses" {
-#   description = "Kubernetes master node addresses"
-#   value       = module.kubernetes.master_addresses
-# }
-#
-# output "k8s_node_addresses" {
-#   description = "Kubernetes worker node addresses"
-#   value       = module.kubernetes.node_addresses
-# }
-#
-# output "k8s_kubeconfig_command" {
-#   description = "Command to download kubeconfig for the cluster"
-#   value       = module.kubernetes.kubeconfig_command
-# }
+output "k8s_cluster_id" {
+  description = "Kubernetes cluster ID"
+  value       = module.kubernetes.cluster_id
+}
+
+output "k8s_cluster_name" {
+  description = "Kubernetes cluster name"
+  value       = module.kubernetes.cluster_name
+}
+
+output "k8s_master_count" {
+  description = "Number of Kubernetes master nodes"
+  value       = module.kubernetes.master_count
+}
+
+output "k8s_node_count" {
+  description = "Number of Kubernetes worker nodes"
+  value       = module.kubernetes.node_count
+}
+
+output "k8s_api_address" {
+  description = "Kubernetes API endpoint address"
+  value       = module.kubernetes.api_address
+}
+
+output "k8s_master_addresses" {
+  description = "Kubernetes master node addresses"
+  value       = module.kubernetes.master_addresses
+}
+
+output "k8s_node_addresses" {
+  description = "Kubernetes worker node addresses"
+  value       = module.kubernetes.node_addresses
+}
+
+output "k8s_kubeconfig_command" {
+  description = "Command to download kubeconfig for the cluster"
+  value       = module.kubernetes.kubeconfig_command
+}
 
 # ========================================
 # Summary Output
